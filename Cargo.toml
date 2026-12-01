@@ -1,6 +1,6 @@
 [package]
 name = "devpage"
-version = "0.3.3"
+version = "0.3.4"
 edition = "2024"
 default-run = "devpage"
 rust-version = "1.97"
@@ -14,7 +14,7 @@ categories = ["command-line-utilities", "development-tools"]
 exclude = ["/node_modules/", "/.nx/", "/tools/browser-tests/", "/tools/checks/", "/nx.json", "/project.json", "/package.json", "/package-lock.json", "/.node-version", "deploy/", "install.sh", "install.ps1", ".github/", ".claude/", ".agents/", "docs/plan/", "AGENTS.md", "CLAUDE.md", "live/evals/", "live/smoke.ts", "live/*.test.ts"]
 
 [dependencies]
-devpage-extension-api = { path = "extension-api", version = "0.3.3" }
+devpage-extension-api = { path = "extension-api", version = "0.3.4" }
 libloading = "0.8"
 anyhow = "1.0.104"
 async-tungstenite = { version = "0.32.1", features = ["tokio-runtime", "tokio-rustls-native-certs"] }
@@ -34,8 +34,8 @@ serde_yaml = "0.9.34"
 tokio = { version = "1.54.1", features = ["full"] }
 tracing = "0.1.44"
 tokio-stream = { version = "0.1.19", features = ["sync"] }
-devpage-core = { path = "core", version = "0.3.3" }
-devpage-design = { path = "design", version = "0.3.3", features = ["server"] }
+devpage-core = { path = "core", version = "0.3.4" }
+devpage-design = { path = "design", version = "0.3.4", features = ["server"] }
 tonic = { version = "0.14.6", default-features = false, features = ["codegen"] }
 tonic-web = "0.14.6"
 tower = "0.5"
@@ -72,7 +72,7 @@ windows-sys = { version = "0.61.2", features = [
 
 [dev-dependencies]
 codespec-rust-macro = "0.1.2"
-devpage-core = { path = "core", version = "0.3.3", features = ["testing"] }
+devpage-core = { path = "core", version = "0.3.4", features = ["testing"] }
 prost = "0.14.4"
 brotli = "9.1.0"
 flate2 = "1.1.10"

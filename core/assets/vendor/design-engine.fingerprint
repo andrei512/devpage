@@ -1,5 +1,5 @@
 # The design engine's WebAssembly module and bindings beside this file were
 # built from the sources with this fingerprint. Rebuild them with
 # `cargo run -p devpage-design-module`; a test fails when the sources no longer match.
-sources bf79ecd5fd0ef88b04cd1587d31d7861e51d5c29c5a445f34a4ae6bfb705c97a
+sources 6478f89cc1203640709598cd47af700d48aed30fd4db1972fd1cb27dc86f1dd3
 rustc rustc 1.98.1 (48a229cea 2026-09-01)

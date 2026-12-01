@@ -932,7 +932,7 @@ dependencies = [
 
 [[package]]
 name = "devpage"
-version = "0.3.3"
+version = "0.3.4"
 dependencies = [
  "anyhow",
  "async-tungstenite",
@@ -991,7 +991,7 @@ dependencies = [
 
 [[package]]
 name = "devpage-core"
-version = "0.3.3"
+version = "0.3.4"
 dependencies = [
  "anyhow",
  "brotli",
@@ -1021,7 +1021,7 @@ dependencies = [
 
 [[package]]
 name = "devpage-design"
-version = "0.3.3"
+version = "0.3.4"
 dependencies = [
  "guillotiere",
  "kurbo",
@@ -1064,7 +1064,7 @@ dependencies = [
 
 [[package]]
 name = "devpage-extension-api"
-version = "0.3.3"
+version = "0.3.4"
 dependencies = [
  "codespec-rust-macro",
  "serde_json",
