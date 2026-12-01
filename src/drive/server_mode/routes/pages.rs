@@ -69,8 +69,12 @@ const LOGO: &str = include_str!("../../../../assets/logo.svg");
 /// `__devpage/versions` under a page's mount: the version the page shows —
 /// version `n` under `/d/<id>/v/<n>`, the latest under `/d/<id>` — the
 /// latest, every version with its link, and the page's download, for the
-/// version menu, the banner on an old version and the download button.
+/// version menu, the banner on an old version and the download button. With
+/// `DEVPAGE_VERSION_BAR` off it answers 404, and the page shows none of them.
 pub fn versions(published: &Published, id: &str, mount: Mount) -> Result<Response, Refusal> {
+    if !published.version_bar() {
+        return Err(Refusal::NotFound);
+    }
     let (document, versions) = published.get(id)?;
     let shown = match mount {
         Mount::Latest => document.latest,

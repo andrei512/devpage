@@ -33,6 +33,7 @@ const SERVER: &[&str] = &[
     "DEVPAGE_MEMORY_CACHE_VERSIONS",
     "DEVPAGE_MAX_UPLOAD_BYTES",
     "DEVPAGE_USER_HEADER",
+    "DEVPAGE_VERSION_BAR",
 ];
 
 /// The share of the volume under the data folder the cache may fill when
@@ -67,6 +68,10 @@ pub struct Config {
     /// The header naming each write's author; none, and writes are
     /// `anonymous`.
     pub user_header: Option<String>,
+    /// Whether a page shows its version menu, its download button and, on an
+    /// old version, the banner linking to the latest: `DEVPAGE_VERSION_BAR`,
+    /// `on` unless it says `off`.
+    pub version_bar: bool,
 }
 
 /// The eviction policies `DEVPAGE_CACHE_POLICY` names.
@@ -177,6 +182,11 @@ impl Config {
             }
             None => None,
         };
+        let version_bar = match get("DEVPAGE_VERSION_BAR") {
+            None | Some("on") => true,
+            Some("off") => false,
+            Some(_) => bail!("DEVPAGE_VERSION_BAR is not on or off"),
+        };
         Ok(Config {
             host,
             port,
@@ -188,6 +198,7 @@ impl Config {
             memory_cache_versions,
             max_upload_bytes,
             user_header,
+            version_bar,
         })
     }
 }
@@ -210,6 +221,7 @@ impl Config {
             memory_cache_versions: 2000,
             max_upload_bytes: 100 << 20,
             user_header: None,
+            version_bar: true,
         }
     }
 
@@ -327,6 +339,7 @@ mod tests {
         assert_eq!(config.memory_cache_versions, 2000);
         assert_eq!(config.max_upload_bytes, 100 << 20);
         assert_eq!(config.user_header, None);
+        assert!(config.version_bar);
     }
 
     #[test]
@@ -341,6 +354,7 @@ mod tests {
                 ("DEVPAGE_MEMORY_CACHE_VERSIONS", "500"),
                 ("DEVPAGE_MAX_UPLOAD_BYTES", "5MB"),
                 ("DEVPAGE_USER_HEADER", "X-Forwarded-Email"),
+                ("DEVPAGE_VERSION_BAR", "off"),
             ]),
             |_| panic!("the volume isn't asked when the limit is set"),
         )
@@ -352,6 +366,7 @@ mod tests {
         assert_eq!(config.memory_cache_versions, 500);
         assert_eq!(config.max_upload_bytes, 5 << 20);
         assert_eq!(config.user_header.as_deref(), Some("X-Forwarded-Email"));
+        assert!(!config.version_bar);
     }
 
     /// Each failure names its variable and never echoes the value, which may
@@ -407,6 +422,10 @@ mod tests {
             (
                 minimal(&[("DEVPAGE_USER_HEADER", "not a header")]),
                 "DEVPAGE_USER_HEADER is not a header name",
+            ),
+            (
+                minimal(&[("DEVPAGE_VERSION_BAR", secret)]),
+                "DEVPAGE_VERSION_BAR is not on or off",
             ),
             (
                 minimal(&[("DEVPAGE_BUKET_URL", secret)]),

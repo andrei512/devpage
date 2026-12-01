@@ -107,6 +107,10 @@ struct Parts {
     /// Who writes — a publish, a deletion or a comment: whoever
     /// `DEVPAGE_USER_HEADER` names, or `anonymous` when it isn't set.
     identity: Identity,
+    /// Whether a page is told its versions, for the version menu, the
+    /// download button and the banner on an old version:
+    /// `DEVPAGE_VERSION_BAR`.
+    version_bar: bool,
     /// Every version's designs: one renderer and one tile cache for all of
     /// them, each version's under its own mount, `/d/<id>/v/<n>`, whichever
     /// address serves it.
@@ -155,12 +159,18 @@ impl Published {
                 Some(header) => Identity::Header(header.clone()),
                 None => Identity::Local("anonymous".into()),
             },
+            version_bar: config.version_bar,
             designs: designs::Store::new(),
             locks: Locks::default(),
             buses: Mutex::default(),
             searches: Arc::new(Searches::new(searches::BUDGET)),
             previews: Mutex::default(),
         })))
+    }
+
+    /// Whether a page is told its versions: `DEVPAGE_VERSION_BAR`.
+    pub fn version_bar(&self) -> bool {
+        self.0.version_bar
     }
 
     /// How many versions have a router in memory, and how many routers they
