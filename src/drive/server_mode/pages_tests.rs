@@ -93,6 +93,31 @@ async fn a_page_hears_which_version_it_shows_and_every_version_there_is() {
     assert_eq!(status, StatusCode::NOT_FOUND);
 }
 
+/// With `DEVPAGE_VERSION_BAR` off a page is told nothing of its versions, so
+/// it shows no menu, download button or banner; every version's link and
+/// download still answer.
+#[tokio::test]
+async fn with_the_version_bar_off_a_page_hears_nothing_and_every_link_still_answers() {
+    let mut config = config("version-bar-off");
+    config.version_bar = false;
+    let app = router(&config).unwrap();
+    let zip = zip_of(&[("box.design", BOX)]);
+    let (status, answer) = ask(&app, post("/api/documents?entry=box.design", zip)).await;
+    assert_eq!(status, StatusCode::CREATED, "{answer}");
+    let id = answer["id"].as_str().unwrap().to_string();
+
+    for mount in [format!("/d/{id}"), format!("/d/{id}/v/1")] {
+        let (status, _, _) = fetch(&app, &format!("{mount}/__devpage/versions")).await;
+        assert_eq!(status, StatusCode::NOT_FOUND, "{mount}");
+        // A design's front page sends the reader on to its canvas.
+        let (status, _, _) = fetch(&app, &format!("{mount}/")).await;
+        assert_eq!(status, StatusCode::TEMPORARY_REDIRECT, "{mount}");
+    }
+    let (status, headers, _) = fetch(&app, &format!("/d/{id}/v/1/download")).await;
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(headers["content-type"], "image/png");
+}
+
 /// What `app` answers to a GET of `path`: status, headers and bytes.
 async fn fetch(app: &Router, path: &str) -> (StatusCode, axum::http::HeaderMap, Vec<u8>) {
     let response = app.clone().oneshot(get(path)).await.unwrap();

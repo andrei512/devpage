@@ -19,6 +19,10 @@ and stay at
 changes ([a published version never changes](../requirements/a-published-version-never-changes.md)),
 so a link to version 3 shows the same thing for as long as version 3 exists.
 
+A server run with [`DEVPAGE_VERSION_BAR`](../reference/README.md#environment)
+off shows no version menu, download button or banner; the links themselves
+still answer.
+
 The server's front page lists no documents: a document is reached only
 through its link. The page says how to install the CLI, connect it to this
 server and publish.

@@ -4,6 +4,21 @@ What changed in each released version of devpage, newest first. The four
 crates — `devpage`, `devpage-core`, `devpage-design` and
 `devpage-extension-api` — are released together at the same version.
 
+## 0.3.4 — 2026-12-01
+
+- **A server without the version bar.** `DEVPAGE_VERSION_BAR=off` makes
+  `devpage server` hide the version menu, the download button and the banner
+  on an old version from every page; each version's link and download still
+  answer ([Environment](docs/boxes/viewer/share/server/reference/README.md#environment)).
+- **Install from devpage.ai.** The install command is
+  `curl -fsSL https://devpage.ai/install.sh | sh`, or
+  `irm https://devpage.ai/install.ps1 | iex` on Windows
+  ([Installing](docs/installing.md#install-it)).
+- **Installs on a slim Linux.** The macOS and Linux binaries are packed as
+  `.tar.gz`, so installing no longer needs `xz`.
+- **Voice and Fast work as one partner** in a live session: Fast delegates by
+  sharper rules and draws only when showing helps.
+
 ## 0.3.3 — 2026-11-09
 
 - **Install without compiling.** Each release has prebuilt binaries for macOS
