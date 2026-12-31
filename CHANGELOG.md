@@ -4,6 +4,13 @@ What changed in each released version of devpage, newest first. The four
 crates — `devpage`, `devpage-core`, `devpage-design` and
 `devpage-extension-api` — are released together at the same version.
 
+## 0.3.5 — 2026-12-31
+
+- **`devpage video` works on Linux.** Chrome has no AAC encoder there, so the
+  recording stopped before it started; on Linux the sound is now Opus. macOS
+  and Windows still record AAC
+  ([Making a video](docs/boxes/viewer/share/making-a-video/README.md)).
+
 ## 0.3.4 — 2026-12-01
 
 - **A server without the version bar.** `DEVPAGE_VERSION_BAR=off` makes
