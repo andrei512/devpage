@@ -31,9 +31,10 @@ can't hold become `-`. It prints one line on stderr as each slide starts, and
 the file's name when it is done. A site, a doc or a design is refused
 (`video records slides, not a doc`).
 
-The video is 1920 × 1080, H.264 with AAC sound at 48 kHz: each slide as the browser
-shows it, devpage's own controls hidden, and the narrator's voice. The slide
-changes a moment before the narrator starts on it.
+The video is 1920 × 1080, H.264 with AAC sound at 48 kHz — Opus on
+Linux, where Chrome has no AAC encoder: each slide as the browser shows it,
+devpage's own controls hidden, and the narrator's voice. The slide changes a
+moment before the narrator starts on it.
 
 ## Before you run it
 

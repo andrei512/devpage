@@ -4,7 +4,10 @@
 // pushes the voice in, and pauses the recorder only between slides, once the
 // player has played its last sample.
 window.devpageVideo = (() => {
-  const TYPE = "video/mp4;codecs=avc1,mp4a.40.2";
+  // AAC wherever Chrome can encode it. It borrows the system's encoder on macOS
+  // and Windows and has none on Linux, where the sound is Opus instead.
+  const AAC = "video/mp4;codecs=avc1,mp4a.40.2";
+  const TYPE = MediaRecorder.isTypeSupported(AAC) ? AAC : "video/mp4;codecs=avc1,opus";
   // The sound is recorded at 48 kHz: Windows' AAC encoder takes only 44.1
   // or 48 kHz, and the narrator speaks at a lower rate.
   const CONTEXT_RATE = 48_000;
