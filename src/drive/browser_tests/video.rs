@@ -139,6 +139,20 @@ fn tracks(mp4: &[u8]) -> Vec<(String, u32, u32)> {
         .collect()
 }
 
+/// The codec an mp4's sound is in: its `stsd`'s first entry.
+fn sound(mp4: &[u8]) -> String {
+    let mut found = inside(mp4, b"moov");
+    for kind in [b"trak", b"mdia", b"minf"] {
+        found = found.into_iter().flat_map(|b| inside(b, kind)).collect();
+    }
+    let minf = found
+        .into_iter()
+        .find(|minf| !inside(minf, b"smhd").is_empty())
+        .unwrap();
+    let stsd = inside(inside(minf, b"stbl")[0], b"stsd")[0];
+    String::from_utf8_lossy(&stsd[12..16]).into_owned()
+}
+
 /// Drives Chrome for Testing, no GPT-Live; run with
 /// `cargo test --bin devpage -- --ignored browser_tests::video::`.
 #[tokio::test]
@@ -169,6 +183,13 @@ async fn a_deck_is_recorded_to_a_1920_by_1080_mp4_with_its_voice() {
         tracks,
         [("soun".to_string(), 0, 0), ("vide".to_string(), 1920, 1080)]
     );
+    // Chrome has no AAC encoder on Linux.
+    let codec = if cfg!(target_os = "linux") {
+        "Opus"
+    } else {
+        "mp4a"
+    };
+    assert_eq!(sound(&mp4), codec);
     std::fs::remove_dir_all(&dir).ok();
 }
 
